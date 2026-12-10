@@ -21,13 +21,13 @@
     <title>Pranjal Patel — Portfolio</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/editorial.css" />
     <script src="js/theme-init.js"></script>
   </head>
-  <body>
+  <body class="portfolio-home">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="identity" href="index.html"
-        >Pranjal Patel<span>Business & Information Systems</span></a
+      <a class="identity" href="index.html">Pranjal Patel<sup>®</sup></a
       ><button
         class="menu-toggle"
         aria-expanded="false"
@@ -37,8 +37,7 @@
       </button>
       <nav id="navigation" aria-label="Main navigation">
         <a href="#about">About</a><a href="#work">Work</a
-        ><a href="#experience">Experience</a><a href="#skills">Skills</a
-        ><a href="#contact">Contact</a
+        ><a href="#experience">Experience</a
         ><button class="resume-link" data-resume>
           Resume
           <span aria-hidden="true"
@@ -52,83 +51,396 @@
       <section class="hero wrap" aria-labelledby="hero-name">
         <div class="hero-top">
           <span class="availability"
-            ><i></i> Open to Summer 2027 internships</span
-          ><span class="location"
-            >New Jersey, USA
-            <span aria-hidden="true"
-              ><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 19 19 5M5 5h14v14" /></svg></span
-          ></span>
+            ><i aria-hidden="true"></i>Open to opportunities</span
+          >
+          <span class="location">New Jersey, USA</span>
         </div>
         <div class="hero-stage">
-          <div class="name-block">
-            <p class="eyebrow">A curious mind. A work in progress.</p>
-            <h1 id="hero-name">PRANJAL<span>Patel.</span></h1>
-          </div>
-          <aside class="hero-note">
-            <div class="orbit" aria-hidden="true">
-              <div class="orbit-ring"></div>
-              <div class="orbit-ring second"></div>
-              <span>Always<br /><em>exploring.</em></span>
-            </div>
-            <p>
-              At the intersection of<br />business, technology<br />& a little
-              creativity.
-            </p>
-            <span class="note-line" aria-hidden="true"
-              ><svg
-                class="arrow-icon arrow-down-left"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5h14v14" /></svg
-            ></span>
-          </aside>
+          <h1 id="hero-name">PRANJAL<span>Patel.</span></h1>
+          <svg class="metal-star" viewBox="0 0 220 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="chrome-star" x1="0" y1="0" x2="1" y2=".65">
+                <stop offset="0" stop-color="#f9faff" />
+                <stop offset=".28" stop-color="#e9ecf4" />
+                <stop offset=".5" stop-color="#a6adbc" />
+                <stop offset=".72" stop-color="#f0f2fc" />
+                <stop offset="1" stop-color="#b8bece" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M82 9 C116 69 122 83 207 85 C137 129 136 130 132 209 C92 143 84 138 7 136 C75 95 80 93 82 9Z"
+              fill="url(#chrome-star)"
+              stroke="#a9afbd"
+              stroke-width="1.25"
+            />
+          </svg>
         </div>
         <div class="hero-bottom">
-          <p class="intro">
-            Exploring technology, making things<br />and figuring out
-            <em>what’s next.</em>
+          <p class="hero-degree">
+            Business &amp; Information Systems<span>NJIT — Class of 2028</span>
           </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#work"
-              >Discover my work
-              <span aria-hidden="true"
-                ><svg
-                  class="arrow-icon arrow-down-right"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-            ><button class="text-button" data-resume>
-              View Resume
-              <span aria-hidden="true"
-                ><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 19 19 5M5 5h14v14" /></svg
-              ></span>
-            </button>
-          </div>
+          <p class="intro">
+            Exploring technology, making things<br />and figuring out what's
+            next.
+          </p>
         </div>
-        <div class="hero-foot">
-          <span>Business & Information Systems</span
-          ><span>NJIT — Class of 2028</span
-          ><a href="#about"
-            >Scroll to explore
+        <div class="hero-actions">
+          <a class="button primary" href="#work"
+            >Discover my work
             <svg
-              class="arrow-icon arrow-down"
+              class="arrow-icon arrow-down-right"
               viewBox="0 0 24 24"
               aria-hidden="true"
             >
               <path d="M5 19 19 5M5 5h14v14" /></svg
           ></a>
+          <div
+            class="playground-toolbar"
+            role="group"
+            aria-label="Portfolio playground"
+          >
+            <button
+              id="theme-toggle"
+              aria-label="Choose website theme"
+              title="Choose theme"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4c-1-1 0-3 2-3h2c5 0 4-11-6-11Z"
+                />
+                <circle cx="7" cy="10" r=".7" />
+                <circle cx="10" cy="6.5" r=".7" />
+                <circle cx="15" cy="7" r=".7" />
+                <circle cx="6.5" cy="14" r=".7" />
+              </svg></button
+            ><button
+              id="terminal-toggle"
+              aria-label="Open command terminal"
+              title="Terminal (Alt + K)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <path d="m7 8 3 4-3 4m6 0h4" />
+              </svg></button
+            ><button
+              id="game-toggle"
+              aria-label="Open The Internship Run"
+              title="Play The Internship Run"
+            >
+              <svg
+                width="22"
+                height="20"
+                viewBox="0 0 24 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path
+                  d="M7 4h10c4 0 6 12 3 12-2 0-3-4-5-4H9c-2 0-3 4-5 4C1 16 3 4 7 4Z"
+                />
+                <path d="M6 8h5M8.5 5.5v5M16 7h1M18 9h1" />
+              </svg>
+            </button>
+          </div>
         </div>
+      </section>
+      <section
+        class="work wrap section"
+        id="work"
+        aria-labelledby="work-heading"
+      >
+        <div class="section-heading">
+          <h2 id="work-heading">Selected work.</h2>
+          <p>2025 — 2026</p>
+        </div>
+        <div class="project-grid">
+          <article
+            class="project featured project-analytics"
+            data-roles="Data Analytics,Business Analysis,IT"
+          >
+            <a
+              class="project-visual photo-visual"
+              href="projects/it-asset-tracker.html"
+              aria-label="View IT Asset Analytics Tracker case study"
+            >
+              <img
+                src="assets/images/analytics.webp"
+                alt="Laptop displaying data charts on a desk; illustrative project cover"
+                width="1400"
+                height="788"
+                loading="lazy"
+              />
+            </a>
+            <div class="project-caption">
+              <div>
+                <p class="eyebrow">01 / INDEPENDENT PROJECT</p>
+                <h3>
+                  <a href="projects/it-asset-tracker.html"
+                    >IT Asset Analytics Tracker</a
+                  >
+                </h3>
+                <p>500 simulated assets. Data, costs and security insights.</p>
+                <a class="project-explore" href="projects/it-asset-tracker.html"
+                  >Explore project
+                  <svg
+                    class="arrow-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 19 19 5M5 5h14v14" /></svg
+                ></a>
+              </div>
+            </div>
+          </article>
+          <article
+            class="project project-fashion"
+            data-roles="UX,QA,E-commerce"
+          >
+            <a
+              class="project-visual photo-visual"
+              href="projects/offhour.html"
+              aria-label="View OFFHOUR case study"
+            >
+              <img
+                src="assets/images/project-covers.webp"
+                class="cover-sheet"
+                alt="Fashion collection in a clothing studio; illustrative project cover"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </a>
+            <div class="project-caption">
+              <div>
+                <p class="eyebrow">02 / NJIT ACADEMIC PROJECT</p>
+                <h3><a href="projects/offhour.html">OFFHOUR.</a></h3>
+                <p>E-commerce / Web development</p>
+              </div>
+            </div>
+          </article>
+          <article
+            class="project project-adventure"
+            data-roles="UX,QA,Business Analysis"
+          >
+            <a
+              class="project-visual photo-visual"
+              href="projects/thrill-pass.html"
+              aria-label="View Thrill Pass case study"
+            >
+              <img
+                src="assets/images/project-covers.webp"
+                class="cover-sheet"
+                alt="Hikers exploring a mountain landscape; illustrative project cover"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </a>
+            <div class="project-caption">
+              <div>
+                <p class="eyebrow">03 / COLLABORATIVE NJIT PROJECT</p>
+                <h3><a href="projects/thrill-pass.html">Thrill Pass.</a></h3>
+                <p>UX / Web development</p>
+              </div>
+            </div>
+          </article>
+          <section class="play-section" id="play">
+            <div class="play-intro">
+              <div>
+                <p class="eyebrow">SOMETHING EXTRA / 01</p>
+                <h2>All work and no play?</h2>
+                <p>Take a break. Try The Internship Run.</p>
+              </div>
+              <button
+                class="button primary"
+                id="launch-game"
+                aria-expanded="false"
+                aria-controls="game-panel"
+              >
+                Play the game <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div id="game-panel" hidden>
+              <div class="game-header">
+                <div>
+                  <h3>THE INTERNSHIP RUN</h3>
+                  <p>
+                    Space /
+                    <svg
+                      class="arrow-icon arrow-up"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 19 19 5M5 5h14v14" />
+                    </svg>
+                    / tap to jump · P to pause
+                  </p>
+                </div>
+                <button id="close-game" class="text-button">
+                  Close game ×
+                </button>
+              </div>
+              <div class="scoreboard">
+                <span>Score <strong id="game-score">0</strong></span
+                ><span>Personal best <strong id="game-best">0</strong></span
+                ><span>Local-only records</span>
+              </div>
+              <canvas
+                id="game-canvas"
+                width="960"
+                height="340"
+                tabindex="0"
+                aria-label="The Internship Run. Press Space or Arrow Up to start and jump. P pauses. Obstacles approach from the right."
+              ></canvas>
+              <p id="game-status" role="status">
+                Ready when you are. Press Start run.
+              </p>
+              <div class="game-controls">
+                <button id="start-game" class="button primary">Start run</button
+                ><button id="pause-game" class="button" disabled>Pause</button
+                ><button id="mute-game" class="button" aria-pressed="true">
+                  Sound off</button
+                ><button id="fullscreen-game" class="button">Fullscreen</button>
+              </div>
+              <form id="score-form" hidden>
+                <label for="nickname"
+                  >Save this score with a nickname (optional, on this device
+                  only)</label
+                >
+                <div>
+                  <input
+                    id="nickname"
+                    maxlength="24"
+                    autocomplete="off"
+                    placeholder="Your nickname"
+                  /><button class="button" type="submit">Save record</button>
+                </div>
+              </form>
+              <div id="local-records"></div>
+              <p class="small muted">
+                No scores are uploaded. This device remembers your personal
+                best.
+                <button class="inline-link" id="clear-records">
+                  Clear records
+                </button>
+              </p>
+            </div>
+          </section>
+
+          <div class="additional-projects">
+            <article
+              class="project project-campus"
+              data-roles="E-commerce,QA,Business Analysis"
+            >
+              <a
+                class="project-visual photo-visual"
+                href="projects/njit-campus-needs.html"
+                aria-label="View NJIT Campus Needs case study"
+              >
+                <img
+                  src="assets/images/project-covers.webp"
+                  class="cover-sheet"
+                  alt="University campus architecture; illustrative project cover"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
+              </a>
+              <div class="project-caption">
+                <div>
+                  <p class="eyebrow">04 / COLLABORATIVE CAPSTONE</p>
+                  <h3>
+                    <a href="projects/njit-campus-needs.html"
+                      >NJIT Campus Needs.</a
+                    >
+                  </h3>
+                  <p>E-commerce / Student essentials</p>
+                </div>
+              </div>
+            </article>
+            <article
+              class="project project-bakery"
+              data-roles="Business Analysis,IT"
+            >
+              <a
+                class="project-visual photo-visual"
+                href="projects/baketrack.html"
+                aria-label="View BakeTrack case study"
+              >
+                <img
+                  src="assets/images/project-covers.webp"
+                  class="cover-sheet"
+                  alt="Freshly baked bread in a bakery; illustrative project cover"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
+              </a>
+              <div class="project-caption">
+                <div>
+                  <p class="eyebrow">05 / INFORMATION SYSTEMS</p>
+                  <h3><a href="projects/baketrack.html">BakeTrack.</a></h3>
+                  <p>Business analysis / Bakery operations</p>
+                </div>
+              </div>
+            </article>
+            <article
+              class="project project-wellness"
+              data-roles="UX,Business Analysis"
+            >
+              <a
+                class="project-visual photo-visual"
+                href="projects/uniwell.html"
+                aria-label="View UniWell case study"
+              >
+                <img
+                  src="assets/images/project-covers.webp"
+                  class="cover-sheet"
+                  alt="Quiet green outdoor space; illustrative project cover"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                />
+              </a>
+              <div class="project-caption">
+                <div>
+                  <p class="eyebrow">06 / STUDENT WELLNESS</p>
+                  <h3><a href="projects/uniwell.html">UniWell.</a></h3>
+                  <p>UX / Student wellbeing</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <details class="project-filters">
+          <summary>Filter projects by role</summary>
+          <div class="filters" aria-label="Filter projects by role">
+            <button aria-pressed="true" data-filter="All">All work</button
+            ><button aria-pressed="false" data-filter="Data Analytics">
+              Data Analytics</button
+            ><button aria-pressed="false" data-filter="Business Analysis">
+              Business Analysis</button
+            ><button aria-pressed="false" data-filter="IT">IT</button
+            ><button aria-pressed="false" data-filter="QA">QA</button
+            ><button aria-pressed="false" data-filter="UX">UX</button
+            ><button aria-pressed="false" data-filter="E-commerce">
+              E-commerce
+            </button>
+          </div>
+          <p id="filter-status" class="sr-only" aria-live="polite"></p>
+        </details>
+        <p class="image-note">
+          AI-generated illustrative project imagery. Explore each case study for
+          project details.
+        </p>
       </section>
       <section class="about wrap section" id="about">
         <div class="section-marker">
           <span>01 / THE PERSON</span><span>A little introduction</span>
         </div>
         <div class="about-layout">
-          <h2>Curiosity is<br />the <em>common thread.</em></h2>
+          <h2>A little about me.</h2>
           <div class="about-copy">
             <p class="lead">
               Hi, I’m Pranjal. I’m a Business & Information Systems student at
@@ -196,213 +508,6 @@
           </p>
         </div>
       </section>
-      <section class="work wrap section" id="work">
-        <div class="section-marker">
-          <span>02 / SELECTED WORK</span><span>Learning by making</span>
-        </div>
-        <div class="section-heading">
-          <h2>Ideas put<br /><em>into practice.</em></h2>
-          <p>
-            From data questions to digital experiences.<br />A selection of
-            independent and academic work.
-          </p>
-        </div>
-        <div class="filters" aria-label="Filter projects by role">
-          <button aria-pressed="true" data-filter="All">All work</button
-          ><button aria-pressed="false" data-filter="Data Analytics">
-            Data Analytics</button
-          ><button aria-pressed="false" data-filter="Business Analysis">
-            Business Analysis</button
-          ><button aria-pressed="false" data-filter="IT">IT</button
-          ><button aria-pressed="false" data-filter="QA">QA</button
-          ><button aria-pressed="false" data-filter="UX">UX</button
-          ><button aria-pressed="false" data-filter="E-commerce">
-            E-commerce
-          </button>
-        </div>
-        <p id="filter-status" class="sr-only" aria-live="polite"></p>
-        <div class="project-grid">
-          <article
-            class="project featured"
-            data-roles="Data Analytics,Business Analysis,IT"
-          >
-            <a
-              class="project-visual asset-visual"
-              href="projects/it-asset-tracker.html"
-              aria-label="View IT Asset Analytics Tracker case study"
-              ><div class="visual-top">
-                <span>ASSET INTELLIGENCE / 001</span><span>SIMULATED DATA</span>
-              </div>
-              <div class="asset-art">
-                <div class="asset-head">
-                  <span>Infrastructure,<br /><em>in perspective.</em></span
-                  ><span class="crosshair" aria-hidden="true">＋</span>
-                </div>
-                <div class="asset-metrics">
-                  <div><strong>500</strong><span>Simulated assets</span></div>
-                  <div><strong>124</strong><span>Potential risks</span></div>
-                  <div>
-                    <strong>$697,790</strong
-                    ><span>Simulated monthly costs</span>
-                  </div>
-                </div>
-                <div class="data-bars" aria-hidden="true">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                  ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                  ><i></i><i></i><i></i>
-                </div>
-                <small
-                  >Conceptual project artwork · not a dashboard
-                  screenshot</small
-                >
-              </div>
-              <span class="visual-arrow" aria-hidden="true"
-                ><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span
-            ></a>
-            <div class="project-caption">
-              <div>
-                <p class="eyebrow">Independent project · Data & analytics</p>
-                <h3>
-                  <a href="projects/it-asset-tracker.html"
-                    >IT Asset Analytics Tracker</a
-                  >
-                </h3>
-                <p>
-                  Making sense of assets, infrastructure costs and potential
-                  risks.
-                </p>
-              </div>
-              <span class="project-stack"
-                >Python / Oracle SQL / APEX / Excel</span
-              >
-            </div>
-          </article>
-          <article class="project" data-roles="UX,QA,E-commerce">
-            <a
-              class="project-visual fashion-visual"
-              href="projects/offhour.html"
-              aria-label="View OFFHOUR case study"
-              ><div class="visual-top">
-                <span>A STUDY IN EVERYDAY EXPRESSION</span><span>002</span>
-              </div>
-              <div class="fashion-title">
-                OFF<br /><em>HOUR</em><span class="fashion-dot"></span>
-              </div>
-              <div class="fashion-bottom">
-                <span>Wear your own time.</span
-                ><span
-                  >Storefront concept
-                  <svg
-                    class="arrow-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" /></svg
-                ></span></div
-            ></a>
-            <div class="project-caption">
-              <div>
-                <p class="eyebrow">NJIT academic project · Web development</p>
-                <h3><a href="projects/offhour.html">OFFHOUR</a></h3>
-                <p>
-                  A fashion-inspired storefront, built around the shopping
-                  experience.
-                </p>
-              </div>
-            </div>
-          </article>
-          <article class="project" data-roles="UX,QA,Business Analysis">
-            <a
-              class="project-visual travel-visual"
-              href="projects/thrill-pass.html"
-              aria-label="View Thrill Pass case study"
-              ><div class="visual-top">
-                <span>GO BEYOND THE EVERYDAY</span><span>003</span>
-              </div>
-              <div class="travel-title">
-                Find your<br /><em>next thrill.</em>
-              </div>
-              <div class="mountains" aria-hidden="true">
-                <i></i><i></i><i></i>
-              </div>
-              <div class="travel-bottom">
-                <span>THRILL PASS</span
-                ><span
-                  >Adventure starts here
-                  <svg
-                    class="arrow-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" /></svg
-                ></span></div
-            ></a>
-            <div class="project-caption">
-              <div>
-                <p class="eyebrow">
-                  Collaborative NJIT project · Web development
-                </p>
-                <h3><a href="projects/thrill-pass.html">Thrill Pass</a></h3>
-                <p>Exploring a more thoughtful adventure booking experience.</p>
-              </div>
-            </div>
-          </article>
-          <article
-            class="project campus-project"
-            data-roles="E-commerce,QA,Business Analysis"
-          >
-            <a
-              class="project-visual campus-visual"
-              href="projects/njit-campus-needs.html"
-              aria-label="View NJIT Campus Needs case study"
-              ><div class="visual-top">
-                <span>STUDENT LIFE, CONSIDERED.</span><span>004</span>
-              </div>
-              <div class="campus-title">CAMPUS<br /><em>NEEDS.</em></div>
-              <div class="campus-labels">
-                <span>APPAREL</span><span>ACCESSORIES</span
-                ><span>TECHNOLOGY</span>
-              </div>
-              <small
-                >Academic storefront concept · not an official NJIT
-                business</small
-              ></a
-            >
-            <div class="project-caption">
-              <div>
-                <p class="eyebrow">
-                  Collaborative capstone · E-commerce technology
-                </p>
-                <h3>
-                  <a href="projects/njit-campus-needs.html"
-                    >NJIT Campus Needs</a
-                  >
-                </h3>
-                <p>A Shopify storefront designed around student needs.</p>
-              </div>
-              <span class="project-stack">Shopify / E-commerce / Testing</span>
-            </div>
-          </article>
-        </div>
-        <div class="more-projects">
-          <p class="eyebrow">Also on my desk</p>
-          <a data-roles="Business Analysis,IT" href="projects/baketrack.html"
-            ><span
-              ><strong>BakeTrack</strong> Micro-Bakery Information System</span
-            ><span
-              >Explore
-              <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-          ><a data-roles="UX,Business Analysis" href="projects/uniwell.html"
-            ><span><strong>UniWell</strong> Student Wellness App</span
-            ><span
-              >Explore
-              <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 19 19 5M5 5h14v14" /></svg></span
-          ></a>
-        </div>
-      </section>
       <section class="experience section" id="experience">
         <div class="wrap">
           <div class="section-marker">
@@ -410,7 +515,7 @@
           </div>
           <div class="experience-layout">
             <div>
-              <h2>Learning<br />in the <em>real world.</em></h2>
+              <h2>Experience.</h2>
               <p class="muted">
                 Different environments.<br />A growing perspective.
               </p>
@@ -464,7 +569,7 @@
             </div>
           </div>
           <div class="education">
-            <h3>Foundations <em>& next chapters.</em></h3>
+            <h3>Education & certifications.</h3>
             <div class="education-grid">
               <article>
                 <span>2026–2028 · EXPECTED</span>
@@ -506,7 +611,7 @@
           <span>04 / THE TOOLKIT</span><span>Always adding to it</span>
         </div>
         <div class="section-heading">
-          <h2>A little analytical.<br /><em>A little creative.</em></h2>
+          <h2>Skills & tools.</h2>
           <p>
             Tools I’ve used and concepts I’m learning.<br />Open a category to
             explore.
@@ -604,87 +709,6 @@
           </details>
         </div>
       </section>
-      <section class="play-section wrap" id="play">
-        <div class="play-intro">
-          <div>
-            <p class="eyebrow">A SMALL DETOUR</p>
-            <h2>All work and <em>no play?</em></h2>
-            <p>
-              Dodge deadlines. Chase opportunities. Meet The Internship Run.
-            </p>
-          </div>
-          <button
-            class="button primary"
-            id="launch-game"
-            aria-expanded="false"
-            aria-controls="game-panel"
-          >
-            Let’s play <span aria-hidden="true">▷</span>
-          </button>
-        </div>
-        <div id="game-panel" hidden>
-          <div class="game-header">
-            <div>
-              <h3>THE INTERNSHIP RUN</h3>
-              <p>
-                Space /
-                <svg
-                  class="arrow-icon arrow-up"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" />
-                </svg>
-                / tap to jump · P to pause
-              </p>
-            </div>
-            <button id="close-game" class="text-button">Close game ×</button>
-          </div>
-          <div class="scoreboard">
-            <span>Score <strong id="game-score">0</strong></span
-            ><span>Personal best <strong id="game-best">0</strong></span
-            ><span>Local-only records</span>
-          </div>
-          <canvas
-            id="game-canvas"
-            width="960"
-            height="340"
-            tabindex="0"
-            aria-label="The Internship Run. Press Space or Arrow Up to start and jump. P pauses. Obstacles approach from the right."
-          ></canvas>
-          <p id="game-status" role="status">
-            Ready when you are. Press Start run.
-          </p>
-          <div class="game-controls">
-            <button id="start-game" class="button primary">Start run</button
-            ><button id="pause-game" class="button" disabled>Pause</button
-            ><button id="mute-game" class="button" aria-pressed="true">
-              Sound off</button
-            ><button id="fullscreen-game" class="button">Fullscreen</button>
-          </div>
-          <form id="score-form" hidden>
-            <label for="nickname"
-              >Save this score with a nickname (optional, on this device
-              only)</label
-            >
-            <div>
-              <input
-                id="nickname"
-                maxlength="24"
-                autocomplete="off"
-                placeholder="Your nickname"
-              /><button class="button" type="submit">Save record</button>
-            </div>
-          </form>
-          <div id="local-records"></div>
-          <p class="small muted">
-            No scores are uploaded. This device remembers your personal best.
-            <button class="inline-link" id="clear-records">
-              Clear records
-            </button>
-          </p>
-        </div>
-      </section>
       <section class="contact section wrap" id="contact">
         <div class="section-marker">
           <span>05 / WHAT’S NEXT?</span><span>Let’s find out</span>
@@ -741,45 +765,6 @@
           <path d="M5 19 19 5M5 5h14v14" /></svg
       ></a>
     </footer>
-    <div
-      class="playground-toolbar"
-      role="group"
-      aria-label="Portfolio playground"
-    >
-      <span>PLAYGROUND</span
-      ><button
-        id="theme-toggle"
-        aria-label="Choose website theme"
-        title="Choose theme"
-      >
-        ◐</button
-      ><button
-        id="terminal-toggle"
-        aria-label="Open command terminal"
-        title="Terminal (Alt + K)"
-      >
-        &gt;_</button
-      ><button
-        id="game-toggle"
-        aria-label="Open The Internship Run"
-        title="Play The Internship Run"
-      >
-        <svg
-          width="22"
-          height="20"
-          viewBox="0 0 24 20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          aria-hidden="true"
-        >
-          <path
-            d="M7 4h10c4 0 6 12 3 12-2 0-3-4-5-4H9c-2 0-3 4-5 4C1 16 3 4 7 4Z"
-          />
-          <path d="M6 8h5M8.5 5.5v5M16 7h1M18 9h1" />
-        </svg>
-      </button>
-    </div>
     <dialog id="theme-dialog">
       <div class="dialog-heading">
         <h2>Change the atmosphere.</h2>

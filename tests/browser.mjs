@@ -12,11 +12,28 @@ page.on("pageerror", (e) => errors.push(e.message));
 await mkdir("test-results", { recursive: true });
 await page.goto("http://127.0.0.1:3000");
 await page.evaluate(() => document.fonts.ready);
+await page.locator(".photo-visual img").evaluateAll(async (images) => {
+  await Promise.all(
+    images.map((img) => {
+      img.loading = "eager";
+      return img.decode();
+    }),
+  );
+});
 await page.screenshot({
   path: "test-results/home-desktop.png",
   fullPage: true,
 });
 assert.equal(await page.locator("h1").innerText(), "PRANJAL\nPatel.");
+assert.equal(await page.locator(".project").count(), 6);
+assert.equal(
+  await page
+    .locator(".photo-visual img")
+    .evaluateAll((images) =>
+      images.every((img) => img.complete && img.naturalWidth > 0),
+    ),
+  true,
+);
 await page
   .getByRole("button", { name: "Resume", exact: false })
   .first()
@@ -27,6 +44,7 @@ assert.equal(
   await page.locator("#resume-dialog").evaluate((e) => e.open),
   false,
 );
+await page.locator(".project-filters summary").click();
 await page.locator('[data-filter="Data Analytics"]').click();
 assert.equal(await page.locator(".project:visible").count(), 1);
 await page.locator('[data-filter="All"]').click();
@@ -223,10 +241,10 @@ for (const width of [320, 390, 768, 1024, 1440]) {
 await page.emulateMedia({ reducedMotion: "reduce" });
 assert.equal(
   await page
-    .locator(".orbit-ring")
+    .locator(".photo-visual img")
     .first()
-    .evaluate((e) => getComputedStyle(e).animationName),
-  "none",
+    .evaluate((e) => getComputedStyle(e).transitionDuration),
+  "0s",
 );
 assert.deepEqual(errors, []);
 console.log(
