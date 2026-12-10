@@ -1,3 +1,4 @@
+import { renderEvidence } from "./evidence.js";
 import { profile, evidence } from "./config.js";
 import { storage, track } from "./storage.js";
 const $ = (selector) => document.querySelector(selector);
@@ -27,6 +28,14 @@ function setTheme(theme) {
   root.dataset.theme = theme;
   storage.set("theme", theme);
   track(`theme:${theme}`);
+  const themeNames = {
+    default: "Contemporary Editorial · Porcelain & cobalt",
+    chrome: "Liquid Chrome",
+    creative: "Creative Tech · Lavender",
+    graphic: "Graphic Editorial",
+  };
+  if ($("#theme-status"))
+    $("#theme-status").textContent = `Current theme: ${themeNames[theme]}`;
   document
     .querySelectorAll("[data-theme-choice]")
     .forEach((button) =>
@@ -52,12 +61,55 @@ $("#reset-theme")?.addEventListener("click", () => setTheme("default"));
 function resume() {
   track("resume-click");
   const url = safeURL(profile.resume);
-  if (url) window.location.assign(url);
+  if (url) window.open(url, "_blank", "noopener,noreferrer");
   else openDialog($("#resume-dialog"));
 }
 document
   .querySelectorAll("[data-resume]")
   .forEach((button) => button.addEventListener("click", resume));
+const resumeURL = safeURL(profile.resume);
+if (resumeURL) {
+  document
+    .querySelectorAll("[data-resume-view], [data-resume-download]")
+    .forEach((a) => (a.href = resumeURL));
+  document
+    .querySelectorAll(".resume-actions")
+    .forEach((el) => (el.hidden = false));
+  const download = document.createElement("a");
+  download.href = resumeURL;
+  download.download = "Pranjal-Patel-Resume.pdf";
+  download.textContent = "Download résumé PDF";
+  ($(".contact-links") || $(".case-navigation"))?.append(download);
+}
+const backToTop = document.createElement("button");
+backToTop.className = "back-to-top";
+backToTop.id = "back-to-top";
+backToTop.type = "button";
+backToTop.setAttribute("aria-label", "Back to top");
+backToTop.innerHTML =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>';
+backToTop.hidden = true;
+document.body.append(backToTop);
+let gameInView = false;
+function updateBackToTop() {
+  backToTop.hidden = scrollY < 400 || gameInView;
+}
+window.addEventListener("scroll", updateBackToTop, { passive: true });
+if ($("#game-panel"))
+  new IntersectionObserver((entries) => {
+    gameInView = entries[0].isIntersecting && !$("#game-panel").hidden;
+    updateBackToTop();
+  }).observe($("#game-panel"));
+backToTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "instant"
+      : "smooth",
+  });
+  $(".site-header a")?.focus({ preventScroll: true });
+});
+updateBackToTop();
 const menu = $(".menu-toggle");
 menu?.addEventListener("click", () => {
   const open = menu.getAttribute("aria-expanded") !== "true";
@@ -223,6 +275,13 @@ document.addEventListener("keydown", (e) => {
     terminal();
   }
 });
+document.querySelectorAll("[data-command]").forEach((button) =>
+  button.addEventListener("click", () => {
+    command(button.dataset.command);
+    if ($("#terminal-dialog").open)
+      $("#terminal-input").focus({ preventScroll: true });
+  }),
+);
 $("#terminal-form")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const value = $("#terminal-input").value;
@@ -272,6 +331,7 @@ const projectId = document.body.dataset.project;
 if (projectId) {
   track(`project:${projectId}`);
   const data = evidence[projectId] || {};
+  renderEvidence(data, safeURL);
   for (const [key, label] of [
     ["screenshot", "Desktop project screenshot"],
     ["mobileScreenshot", "Mobile project screenshot"],
@@ -282,7 +342,10 @@ if (projectId) {
       const img = new Image();
       img.alt = label;
       img.loading = "lazy";
-      img.addEventListener("load", () => slot.replaceChildren(img));
+      img.addEventListener("load", () => {
+        slot.replaceChildren(img);
+        slot.hidden = false;
+      });
       img.src = url;
     }
   }
@@ -299,7 +362,10 @@ if (projectId) {
       a.className = "button";
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      $(".evidence-links")?.append(a);
+      if ($(".evidence-links")) {
+        $(".evidence-links").append(a);
+        $(".evidence-links").hidden = false;
+      }
     }
   }
 } else if ($("#hero-name")) track("visit");

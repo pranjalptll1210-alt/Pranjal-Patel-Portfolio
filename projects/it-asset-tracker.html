@@ -27,7 +27,7 @@
   <body data-project="it-asset-tracker">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="identity" href="../index.html">Pranjal Patel<sup>®</sup></a
+      <a class="identity" href="../index.html">Pranjal Patel</a
       ><a class="inline-link" href="../index.html#work"
         >All work
         <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -79,54 +79,59 @@
         </figure>
       </section>
       <div class="case-content">
-        <h2>About the project.</h2>
-        <div>
+        <h2>Inside the project.</h2>
+        <div class="case-sections">
           <section>
-            <h3>The question</h3>
+            <span class="case-step">01</span>
+            <h3>Project overview</h3>
             <p>
-              How can database queries and dashboards help make an IT asset
-              inventory easier to understand? This independent project explores
-              assets, costs and risks using simulated records.
+              An independent IT asset analytics project using Python, Oracle
+              SQL, Oracle APEX and Excel to explore simulated infrastructure
+              data.
             </p>
           </section>
           <section>
-            <h3>What I built</h3>
+            <span class="case-step">02</span>
+            <h3>Problem &amp; objective</h3>
             <p>
-              Generated and analyzed 500 simulated IT asset records, identified
-              124 potential security risks, and analyzed approximately $697,790
-              in simulated monthly infrastructure costs. Created database
-              queries and dashboards to analyze assets, costs and risks.
+              Make a large asset inventory easier to understand: which assets
+              are in use, how costs are distributed, and where potential
+              security risks appear.
             </p>
           </section>
           <section>
-            <h3>Reading the numbers</h3>
+            <span class="case-step">03</span>
+            <h3>My role &amp; development process</h3>
             <p>
-              All data is simulated. The potential risk count represents project
-              analysis, not verified vulnerabilities in a real organization. The
-              cost figure is simulated monthly infrastructure cost, not savings
-              or business impact.
+              Generated and analyzed 500 simulated IT asset records, then
+              created database queries and dashboards to examine assets, costs
+              and potential risks.
             </p>
           </section>
           <section>
-            <h3>Evidence &amp; next steps</h3>
+            <span class="case-step">04</span>
+            <h3>Results</h3>
             <p>
-              Actual dashboard screenshots, query examples and a repository link
-              will be added when available. Validation methods and detailed risk
-              criteria have not yet been supplied; no additional results are
-              claimed.
+              The analysis identified 124 potential security risks and
+              approximately $697,790 in simulated monthly infrastructure costs.
+              These figures describe the simulated dataset, not verified
+              vulnerabilities, cost savings or real-world business impact.
             </p>
           </section>
         </div>
       </div>
-      <section class="evidence-slot" data-evidence="screenshot">
-        <h3>Project evidence</h3>
-        <p>Actual screenshots and verified project links will be added here.</p>
-        <p>
-          Any artwork above is an editorial illustration, not a screenshot of
-          the finished product.
-        </p>
-      </section>
-      <div class="evidence-links"></div>
+      <section
+        class="evidence-slot"
+        data-evidence="screenshot"
+        hidden
+      ></section>
+      <section
+        class="evidence-slot"
+        data-evidence="mobileScreenshot"
+        hidden
+      ></section>
+      <div id="project-evidence" class="project-evidence" hidden></div>
+      <div class="evidence-links" hidden></div>
       <nav class="case-navigation" aria-label="Project navigation">
         <a href="../index.html#work"
           ><svg
@@ -162,9 +167,23 @@
         <button data-close aria-label="Close Resume dialog">×</button>
       </div>
       <p>
-        The downloadable Resume hasn’t been added yet. In the meantime, explore
-        my experience or connect on LinkedIn.
+        Explore my experience and skills, or connect with me on LinkedIn to
+        request my résumé.
       </p>
+      <div class="resume-actions" hidden>
+        <a
+          class="button primary"
+          data-resume-view
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open PDF <span aria-hidden="true">↗</span></a
+        ><a
+          class="button"
+          data-resume-download
+          download="Pranjal-Patel-Resume.pdf"
+          >Download PDF</a
+        >
+      </div>
       <a class="button primary" href="../index.html#experience" data-close
         >View experience
         <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">

@@ -27,7 +27,7 @@
   <body class="portfolio-home">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="identity" href="index.html">Pranjal Patel<sup>®</sup></a
+      <a class="identity" href="index.html">Pranjal Patel</a
       ><button
         class="menu-toggle"
         aria-expanded="false"
@@ -265,21 +265,19 @@
               <div class="game-header">
                 <div>
                   <h3>THE INTERNSHIP RUN</h3>
-                  <p>
-                    Space /
-                    <svg
-                      class="arrow-icon arrow-up"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path d="M5 19 19 5M5 5h14v14" />
-                    </svg>
-                    / tap to jump · P to pause
-                  </p>
+                  <p>↑ to jump · P to pause · tap on mobile</p>
                 </div>
                 <button id="close-game" class="text-button">
                   Close game ×
                 </button>
+              </div>
+              <div class="game-instructions" id="game-instructions">
+                <strong>Ready for your next opportunity?</strong>
+                <p>
+                  Press ↑ to jump. On mobile, tap the game to jump. Avoid
+                  obstacles and survive as long as possible.
+                </p>
+                <p>Start a run below. Sound is muted by default.</p>
               </div>
               <div class="scoreboard">
                 <span>Score <strong id="game-score">0</strong></span
@@ -291,18 +289,30 @@
                 width="960"
                 height="340"
                 tabindex="0"
-                aria-label="The Internship Run. Press Space or Arrow Up to start and jump. P pauses. Obstacles approach from the right."
+                aria-label="The Internship Run. Press Arrow Up to start and jump. P pauses. Tap the game or use the Jump button on mobile."
+                aria-describedby="game-instructions"
               ></canvas>
               <p id="game-status" role="status">
                 Ready when you are. Press Start run.
               </p>
               <div class="game-controls">
+                <button id="jump-game" class="button jump-button" type="button">
+                  Jump ↑
+                </button>
                 <button id="start-game" class="button primary">Start run</button
                 ><button id="pause-game" class="button" disabled>Pause</button
-                ><button id="mute-game" class="button" aria-pressed="true">
+                ><button
+                  id="mute-game"
+                  class="button"
+                  aria-pressed="false"
+                  aria-label="Enable sound effects"
+                >
                   Sound off</button
                 ><button id="fullscreen-game" class="button">Fullscreen</button>
               </div>
+              <p id="sound-status" class="sound-status" role="status">
+                Sound is muted.
+              </p>
               <form id="score-form" hidden>
                 <label for="nickname"
                   >Save this score with a nickname (optional, on this device
@@ -596,10 +606,6 @@
                     Completed coursework and examinations in C, C++, CSS, Java,
                     Python, SQL and HTML.
                   </p>
-                  <p>
-                    Certificate image and exact dates will be added when
-                    available.
-                  </p>
                 </details>
               </article>
             </div>
@@ -618,11 +624,12 @@
           </p>
         </div>
         <div class="skills-grid">
-          <details open>
+          <details>
             <summary>
               <span>01</span>
-              <h3>Data &<br />Analytics</h3>
-              <b>＋</b>
+              <h3>Data & Analytics</h3>
+              <p class="skill-preview">SQL · Python · Excel · Oracle APEX</p>
+              <b aria-hidden="true">＋</b>
             </summary>
             <div>
               <p class="eyebrow">Hands-on project tools</p>
@@ -637,8 +644,9 @@
           <details>
             <summary>
               <span>02</span>
-              <h3>Programming &<br />Development</h3>
-              <b>＋</b>
+              <h3>Programming & Development</h3>
+              <p class="skill-preview">HTML · CSS · JavaScript · Git</p>
+              <b aria-hidden="true">＋</b>
             </summary>
             <div>
               <p class="eyebrow">Hands-on project tools</p>
@@ -650,8 +658,11 @@
           <details>
             <summary>
               <span>03</span>
-              <h3>AI & Emerging<br />Technology</h3>
-              <b>＋</b>
+              <h3>AI & Emerging Technology</h3>
+              <p class="skill-preview">
+                AI evaluation · OCR · Document parsing
+              </p>
+              <b aria-hidden="true">＋</b>
             </summary>
             <div>
               <p class="eyebrow">Hands-on experience</p>
@@ -666,8 +677,11 @@
           <details>
             <summary>
               <span>04</span>
-              <h3>Business &<br />Information Systems</h3>
-              <b>＋</b>
+              <h3>Business & Information Systems</h3>
+              <p class="skill-preview">
+                Shopify · E-commerce · Process analysis
+              </p>
+              <b aria-hidden="true">＋</b>
             </summary>
             <div>
               <p class="eyebrow">Project work & foundational concepts</p>
@@ -680,8 +694,11 @@
           <details>
             <summary>
               <span>05</span>
-              <h3>Design &<br />Research</h3>
-              <b>＋</b>
+              <h3>Design & Research</h3>
+              <p class="skill-preview">
+                Usability testing · Figma · UX research
+              </p>
+              <b aria-hidden="true">＋</b>
             </summary>
             <div>
               <p class="eyebrow">Project work</p>
@@ -693,8 +710,11 @@
           <details>
             <summary>
               <span>06</span>
-              <h3>Working <br />with people</h3>
-              <b>＋</b>
+              <h3>Professional &amp; Interpersonal Skills</h3>
+              <p class="skill-preview">
+                Communication · Teamwork · Problem-solving
+              </p>
+              <b aria-hidden="true">＋</b>
             </summary>
             <div>
               <p class="eyebrow">Workplace experience</p>
@@ -770,7 +790,8 @@
         <h2>Change the atmosphere.</h2>
         <button data-close aria-label="Close theme chooser">×</button>
       </div>
-      <p>Same curiosity. A different point of view.</p>
+      <p id="theme-status" role="status"></p>
+      <p>Choose an atmosphere. Your preference is remembered on this device.</p>
       <div class="theme-options">
         <button data-theme-choice="default">
           <span class="swatch default"></span
@@ -787,8 +808,8 @@
           ><small>Big statements & sharp contrasts</small>
         </button>
       </div>
-      <button class="inline-link" id="reset-theme">
-        Reset to professional default
+      <button class="button primary" id="reset-theme">
+        Reset to default · Porcelain & cobalt
       </button>
     </dialog>
     <dialog id="terminal-dialog" class="terminal">
@@ -796,8 +817,63 @@
         <h2>pranjal / playground</h2>
         <button data-close aria-label="Close terminal">×</button>
       </div>
+      <p class="terminal-intro">
+        An interactive portfolio playground. Explore my work, change the colors
+        or launch a game using simple commands—no coding needed.
+      </p>
+      <p class="terminal-tip">
+        Type a command and press Enter or Run. Or choose an example below to run
+        it.
+      </p>
+      <div class="terminal-shortcuts">
+        <button type="button" data-command="help">
+          help <span>See commands</span></button
+        ><button type="button" data-command="whoami">
+          whoami <span>Meet Pranjal</span></button
+        ><button type="button" data-command="play">
+          play <span>Launch the game</span>
+        </button>
+      </div>
+      <details class="command-guide">
+        <summary>All commands &amp; what they do</summary>
+        <div class="command-examples">
+          <button type="button" data-command="help">
+            <code>help</code><span>List available commands</span></button
+          ><button type="button" data-command="whoami">
+            <code>whoami</code><span>Read a short introduction</span></button
+          ><button type="button" data-command="theme default">
+            <code>theme default</code><span>Porcelain & cobalt</span></button
+          ><button type="button" data-command="theme chrome">
+            <code>theme chrome</code><span>Cool silver palette</span></button
+          ><button type="button" data-command="theme creative">
+            <code>theme creative</code
+            ><span>Lavender & lime palette</span></button
+          ><button type="button" data-command="theme graphic">
+            <code>theme graphic</code><span>Bold graphic palette</span></button
+          ><button type="button" data-command="projects">
+            <code>projects</code><span>Explore six projects</span></button
+          ><button type="button" data-command="experience">
+            <code>experience</code><span>See my work experience</span></button
+          ><button type="button" data-command="skills">
+            <code>skills</code><span>Browse my toolkit</span></button
+          ><button type="button" data-command="resume">
+            <code>resume</code
+            ><span>Résumé & professional background</span></button
+          ><button type="button" data-command="contact">
+            <code>contact</code><span>Find contact links</span></button
+          ><button type="button" data-command="play">
+            <code>play</code><span>Launch The Internship Run</span></button
+          ><button type="button" data-command="secret">
+            <code>secret</code><span>Find a small surprise</span></button
+          ><button type="button" data-command="clear">
+            <code>clear</code><span>Clear terminal output</span></button
+          ><button type="button" data-command="exit">
+            <code>exit</code><span>Close the playground</span>
+          </button>
+        </div>
+      </details>
       <div id="terminal-output" role="log" aria-live="polite">
-        <p>Welcome to the curious corner. Type help to explore.</p>
+        <p>Ready to explore. Try whoami, projects or play.</p>
       </div>
       <form id="terminal-form">
         <label for="terminal-input">visitor ~$</label
@@ -808,7 +884,7 @@
           spellcheck="false"
           aria-label="Terminal command"
           placeholder="help"
-        />
+        /><button type="submit" class="terminal-run">Run</button>
       </form>
       <small
         ><svg
@@ -834,9 +910,23 @@
         <button data-close aria-label="Close Resume dialog">×</button>
       </div>
       <p>
-        The downloadable Resume hasn’t been added yet. In the meantime, explore
-        my experience or connect on LinkedIn.
+        Explore my experience and skills, or connect with me on LinkedIn to
+        request my résumé.
       </p>
+      <div class="resume-actions" hidden>
+        <a
+          class="button primary"
+          data-resume-view
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open PDF <span aria-hidden="true">↗</span></a
+        ><a
+          class="button"
+          data-resume-download
+          download="Pranjal-Patel-Resume.pdf"
+          >Download PDF</a
+        >
+      </div>
       <a class="button primary" href="#experience" data-close
         >View experience
         <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">

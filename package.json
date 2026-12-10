@@ -8,7 +8,9 @@
     "test": "node --test tests/physics.test.js",
     "test:browser": "node tests/browser.mjs",
     "test:a11y": "node tests/accessibility.mjs",
-    "test:mobile": "node tests/mobile.mjs"
+    "test:mobile": "node tests/mobile.mjs",
+    "test:refinements": "node tests/refinements.mjs",
+    "test:evidence": "node tests/evidence.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

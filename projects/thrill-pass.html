@@ -24,7 +24,7 @@
   <body data-project="thrill-pass">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="identity" href="../index.html">Pranjal Patel<sup>®</sup></a
+      <a class="identity" href="../index.html">Pranjal Patel</a
       ><a class="inline-link" href="../index.html#work"
         >All work
         <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -83,69 +83,46 @@
         </figure>
       </section>
       <div class="case-content">
-        <h2>About the project.</h2>
-        <div>
+        <h2>Inside the project.</h2>
+        <div class="case-sections">
           <section>
-            <h3>The problem</h3>
+            <span class="case-step">01</span>
+            <h3>Project overview</h3>
             <p>
-              Explore how an adventure activity booking website can address
-              customer needs and support a usable booking experience.
+              A collaborative NJIT web development project centered on an
+              adventure activity booking experience.
             </p>
           </section>
           <section>
-            <h3>Research</h3>
+            <span class="case-step">02</span>
+            <h3>Problem &amp; objective</h3>
             <p>
-              Research and customer needs were part of the project focus.
-              Research methods, participant information and specific findings
-              will be added with the project evidence.
+              Explore how an adventure booking website can address customer
+              needs and support a usable booking experience.
             </p>
           </section>
           <section>
-            <h3>Design decisions</h3>
+            <span class="case-step">03</span>
+            <h3>Research &amp; design focus</h3>
             <p>
-              The project focused on booking experiences and usability. Specific
-              decisions, alternatives and their rationale are awaiting verified
-              documentation.
-            </p>
-          </section>
-          <section>
-            <h3>Individual contributions</h3>
-            <p>
-              This was a collaborative project. Pranjal’s specific
-              responsibilities and individual contributions have not yet been
-              documented here.
-            </p>
-          </section>
-          <section>
-            <h3>Testing</h3>
-            <p>
-              Usability was part of the project focus. Test procedures, observed
-              issues and results will be documented when available.
-            </p>
-          </section>
-          <section>
-            <h3>Future improvements</h3>
-            <p>
-              Future work can be prioritized once research, individual
-              contributions and test findings are documented. No unverified
-              improvements or outcomes are claimed.
+              Customer needs, booking workflows and usability shaped the
+              project’s focus.
             </p>
           </section>
         </div>
       </div>
-      <section class="evidence-slot" data-evidence="screenshot">
-        <h3>Project evidence</h3>
-        <p>Actual screenshots and verified project links will be added here.</p>
-        <p>
-          Any artwork above is an editorial illustration, not a screenshot of
-          the finished product.
-        </p>
-      </section>
-      <div class="evidence-slot" data-evidence="mobileScreenshot">
-        <h3>Mobile experience</h3>
-        <p>Actual mobile mockup to be added.</p>
-      </div>
-      <div class="evidence-links"></div>
+      <section
+        class="evidence-slot"
+        data-evidence="screenshot"
+        hidden
+      ></section>
+      <section
+        class="evidence-slot"
+        data-evidence="mobileScreenshot"
+        hidden
+      ></section>
+      <div id="project-evidence" class="project-evidence" hidden></div>
+      <div class="evidence-links" hidden></div>
       <nav class="case-navigation" aria-label="Project navigation">
         <a href="../index.html#work"
           ><svg
@@ -181,9 +158,23 @@
         <button data-close aria-label="Close Resume dialog">×</button>
       </div>
       <p>
-        The downloadable Resume hasn’t been added yet. In the meantime, explore
-        my experience or connect on LinkedIn.
+        Explore my experience and skills, or connect with me on LinkedIn to
+        request my résumé.
       </p>
+      <div class="resume-actions" hidden>
+        <a
+          class="button primary"
+          data-resume-view
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open PDF <span aria-hidden="true">↗</span></a
+        ><a
+          class="button"
+          data-resume-download
+          download="Pranjal-Patel-Resume.pdf"
+          >Download PDF</a
+        >
+      </div>
       <a class="button primary" href="../index.html#experience" data-close
         >View experience
         <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">

@@ -1,4 +1,6 @@
 import { createState, step, jump, GROUND } from "./physics.js";
+import { createSound } from "./audio.js";
+import { drawRunner } from "./pose.js";
 import { storage, track } from "../js/storage.js";
 export function createGame() {
   const $ = (id) => document.getElementById(id);
@@ -6,12 +8,24 @@ export function createGame() {
     ctx = canvas.getContext("2d");
   let state = createState(),
     best = storage.get("best", 0),
-    muted = true,
     frame = 0,
     last = 0,
-    audio,
     saved = false,
     milestone = 0;
+  let worldWidth = 960;
+  const sound = createSound({
+    onState(enabled) {
+      $("mute-game").textContent = enabled ? "Sound on" : "Sound off";
+      $("mute-game").setAttribute("aria-pressed", String(enabled));
+      $("mute-game").setAttribute(
+        "aria-label",
+        enabled ? "Mute sound effects" : "Enable sound effects",
+      );
+    },
+    onMessage(text) {
+      $("sound-status").textContent = text;
+    },
+  });
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const labels = ["EXAM", "DEADLINE", "REJECTION", "APPLICATION"];
   const status = (text) => {
@@ -35,38 +49,18 @@ export function createGame() {
     wrap.append(list);
   }
   records();
-  function tone(frequency) {
-    if (muted) return;
-    try {
-      audio ??= new (window.AudioContext || window.webkitAudioContext)();
-      audio.resume();
-      const o = audio.createOscillator(),
-        gain = audio.createGain();
-      o.frequency.value = frequency;
-      gain.gain.setValueAtTime(0.035, audio.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.12);
-      o.connect(gain);
-      gain.connect(audio.destination);
-      o.start();
-      o.stop(audio.currentTime + 0.12);
-    } catch {}
-  }
   function drawSkyline(offset, baseline, shade, size) {
     ctx.fillStyle = shade;
-    for (let i = -2; i < 18; i++) {
-      const x = i * 78 - (offset % (78 * 6));
-      const h = 25 + (((i + 24) * 37) % 7) * size;
-      ctx.fillRect(x, baseline - h, 50 + (i % 3) * 9, h);
+    const first = Math.floor(offset / 78);
+    for (let i = -1; i < Math.ceil(worldWidth / 78) + 1; i++) {
+      const building = first + i + 210;
+      const x = i * 78 - (offset % 78);
+      const h = 25 + ((building * 37) % 7) * size;
+      ctx.fillRect(x, baseline - h, 50 + (building % 3) * 9, h);
     }
   }
-  function limb(x, y, endX, endY) {
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(endX, endY);
-    ctx.stroke();
-  }
   function draw() {
-    const width = canvas.width,
+    const width = worldWidth,
       height = 340;
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = "#f8f9fc";
@@ -86,6 +80,7 @@ export function createGame() {
       ctx.stroke();
     }
     const motion = reduced.matches ? 0 : state.distance;
+    drawSkyline(motion * 0.035, 220, "#eef0f5", 7);
     drawSkyline(motion * 0.08, 248, "#e5e8ef", 9);
     drawSkyline(motion * 0.2, 270, "#d4d9e3", 12);
     ctx.fillStyle = "#f8f9fc";
@@ -99,8 +94,14 @@ export function createGame() {
     for (let i = 0; i < 18; i++) {
       let x = i * 65 - (state.distance % 65);
       ctx.beginPath();
-      ctx.moveTo(x, GROUND + 15 + (i % 3) * 9);
-      ctx.lineTo(x + 13, GROUND + 15 + (i % 3) * 9);
+      ctx.moveTo(
+        x,
+        GROUND + 15 + ((i + Math.floor(state.distance / 65)) % 3) * 9,
+      );
+      ctx.lineTo(
+        x + 13,
+        GROUND + 15 + ((i + Math.floor(state.distance / 65)) % 3) * 9,
+      );
       ctx.stroke();
     }
     for (const o of state.obstacles) {
@@ -121,7 +122,7 @@ export function createGame() {
         ctx.fillRect(o.x + 6, y + 16, o.w - 12, 2);
       }
       ctx.fillStyle = "#4f5664";
-      ctx.font = canvas.width < 700 ? "13px monospace" : "9px monospace";
+      ctx.font = worldWidth < 700 ? "13px monospace" : "9px monospace";
       ctx.textAlign = "center";
       ctx.fillText(labels[o.kind], o.x + o.w / 2, y - 10);
     }
@@ -132,23 +133,7 @@ export function createGame() {
       ctx.rotate(Math.min(state.crashTime * 3, 0.7));
       ctx.translate(0, 20);
     }
-    const stride = state.y < 0 ? 0.65 : Math.sin(state.distance * 0.065) * 0.85;
-    ctx.fillStyle = "#17191f";
-    ctx.strokeStyle = "#17191f";
-    ctx.lineWidth = 7;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.arc(1, -65, 8, 0, Math.PI * 2);
-    ctx.fill();
-    limb(0, -53, -3, -29);
-    limb(-1, -49, 12 + stride * 10, -37);
-    limb(12 + stride * 10, -37, 20 + stride * 4, -44);
-    limb(-1, -48, -13 - stride * 9, -37);
-    limb(-13 - stride * 9, -37, -17 - stride * 9, -44);
-    limb(-3, -29, 10 + stride * 14, -15);
-    limb(10 + stride * 14, -15, 5 + stride * 20, -3);
-    limb(-3, -29, -12 - stride * 14, -17);
-    limb(-12 - stride * 14, -17, -8 - stride * 23, -3);
+    drawRunner(ctx, state.distance / 175, state.y < 0);
     ctx.restore();
     if (!state.running) {
       ctx.fillStyle = "#f8f9fce8";
@@ -172,7 +157,7 @@ export function createGame() {
           ? "Restart and chase the next opportunity."
           : state.elapsed
             ? "Press Resume when you’re ready."
-            : "Press Start run, Space, ↑ or tap to begin.",
+            : "Press Start run, ↑ or tap to begin.",
         width / 2,
         153,
       );
@@ -193,7 +178,7 @@ export function createGame() {
     status(
       `Run complete. Score ${state.score}. Personal best ${best}. Try again or save a local record.`,
     );
-    tone(160);
+    sound.play("collision");
   }
   function tick(now) {
     const delta = last ? Math.min((now - last) / 1000, 0.1) : 0;
@@ -211,7 +196,7 @@ export function createGame() {
             "Your next opportunity is out there.",
           ][milestone % 3],
         );
-        tone(660);
+        sound.play("milestone");
       }
     }
     if (state.over) state.crashTime += delta;
@@ -230,8 +215,10 @@ export function createGame() {
     }
   }
   function start() {
+    sound.silence();
     state = createState();
-    state.spawnX = canvas.width + 40;
+    state.spawnX = worldWidth + 40;
+    state.speedLimit = worldWidth < 700 ? 360 : 440;
     state.running = true;
     milestone = 0;
     saved = false;
@@ -240,13 +227,15 @@ export function createGame() {
     $("pause-game").disabled = false;
     $("pause-game").textContent = "Pause";
     $("score-form").hidden = true;
-    status("Run started. Space, ↑ or tap to jump.");
+    status("Run started. Press ↑, tap the game or use Jump. P pauses.");
     track("game-played");
     loop();
     canvas.focus({ preventScroll: true });
   }
   function pause() {
     if (state.running) {
+      sound.silence();
+      last = 0;
       state.running = false;
       $("pause-game").textContent = "Resume";
       status("Paused. Press Resume to continue.");
@@ -254,28 +243,38 @@ export function createGame() {
     }
   }
   function togglePause() {
-    if (state.over || !state.elapsed) return;
+    if (state.over || $("pause-game").disabled) return;
     if (state.running) pause();
     else {
       state.running = true;
       $("pause-game").textContent = "Pause";
-      status("Running. Space, ↑ or tap to jump.");
+      status("Running. Press ↑, tap the game or use Jump.");
+      canvas.focus({ preventScroll: true });
       loop();
     }
   }
   function hop() {
     if (!state.elapsed && !state.running) {
       start();
-      jump(state);
+      if (jump(state)) sound.play("jump");
       return;
     }
     if (state.over) return;
-    if (jump(state)) tone(420);
+    if (jump(state)) sound.play("jump");
   }
   $("start-game").addEventListener("click", start);
+  $("jump-game").addEventListener("click", () => {
+    canvas.focus({ preventScroll: true });
+    hop();
+  });
   $("pause-game").addEventListener("click", togglePause);
   canvas.addEventListener("keydown", (e) => {
-    if ([" ", "ArrowUp"].includes(e.key)) {
+    if (
+      [" ", "ArrowUp"].includes(e.key) &&
+      document.activeElement === canvas &&
+      !state.over &&
+      (state.running || !state.elapsed)
+    ) {
       e.preventDefault();
       if (!e.repeat) hop();
     }
@@ -290,11 +289,7 @@ export function createGame() {
       hop();
     }
   });
-  $("mute-game").addEventListener("click", () => {
-    muted = !muted;
-    $("mute-game").textContent = muted ? "Sound off" : "Sound on";
-    $("mute-game").setAttribute("aria-pressed", String(muted));
-  });
+  $("mute-game").addEventListener("click", () => sound.toggle());
   if (!document.fullscreenEnabled) $("fullscreen-game").hidden = true;
   $("fullscreen-game").addEventListener("click", async () => {
     try {
@@ -340,11 +335,19 @@ export function createGame() {
   });
   const compact = window.matchMedia("(max-width: 720px)");
   function resize() {
-    canvas.width = compact.matches ? 560 : 960;
-    state.spawnX = canvas.width + 40;
+    const nextWidth = compact.matches ? 560 : 960;
+    if (state.running && nextWidth !== worldWidth) pause();
+    worldWidth = nextWidth;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = worldWidth * ratio;
+    canvas.height = 340 * ratio;
+    canvas.style.aspectRatio = `${worldWidth} / 340`;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    state.spawnX = worldWidth + 40;
+    state.speedLimit = worldWidth < 700 ? 360 : 440;
     draw();
   }
-  compact.addEventListener("change", resize);
+  window.addEventListener("resize", resize);
   resize();
   return { pause, resetRecords };
 }

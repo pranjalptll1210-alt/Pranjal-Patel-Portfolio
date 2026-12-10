@@ -24,7 +24,7 @@
   <body data-project="offhour">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="identity" href="../index.html">Pranjal Patel<sup>®</sup></a
+      <a class="identity" href="../index.html">Pranjal Patel</a
       ><a class="inline-link" href="../index.html#work"
         >All work
         <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -82,53 +82,61 @@
         </figure>
       </section>
       <div class="case-content">
-        <h2>About the project.</h2>
-        <div>
+        <h2>Inside the project.</h2>
+        <div class="case-sections">
           <section>
-            <h3>The concept</h3>
+            <span class="case-step">01</span>
+            <h3>Project overview</h3>
             <p>
               A fashion-inspired T-shirt storefront created for Introduction to
-              Website Development at NJIT.
+              Website Development at NJIT, using HTML, CSS and JavaScript.
             </p>
           </section>
           <section>
-            <h3>The experience</h3>
+            <span class="case-step">02</span>
+            <h3>Problem &amp; objective</h3>
             <p>
-              Product selection, size and quantity controls, demo checkout and
-              persistent demo order history form the shopping flow. This is an
-              academic demo, not a live retail business.
+              Explore an online shopping experience that connects product
+              discovery, selection and checkout in a cohesive storefront.
             </p>
           </section>
           <section>
-            <h3>Testing</h3>
+            <span class="case-step">03</span>
+            <h3>Storefront workflow</h3>
             <p>
-              The project included A/B testing and usability testing. Test
-              protocols, participant counts and measured findings have not yet
-              been supplied, so no results or conversion improvements are
-              claimed.
+              Browse products → choose a size and quantity → complete a demo
+              checkout → revisit persistent demo order history. This is an
+              academic storefront, not a live retail business.
             </p>
           </section>
           <section>
-            <h3>A proposed improvement</h3>
+            <span class="case-step">04</span>
+            <h3>Testing &amp; feedback</h3>
+            <p>The project included A/B comparisons and usability testing.</p>
+          </section>
+          <section>
+            <span class="case-step">05</span>
+            <h3>Future improvements</h3>
             <p>
-              Move order history to a more prominent and accessible position so
-              shoppers can find previous demo orders more easily. This is a
-              proposed improvement, not a completed change. A future test could
-              evaluate discoverability and keyboard access before and after the
-              change.
+              Make order history easier to discover and access. A follow-up
+              usability test could compare the current and proposed navigation;
+              this remains a proposed improvement.
             </p>
           </section>
         </div>
       </div>
-      <section class="evidence-slot" data-evidence="screenshot">
-        <h3>Project evidence</h3>
-        <p>Actual screenshots and verified project links will be added here.</p>
-        <p>
-          Any artwork above is an editorial illustration, not a screenshot of
-          the finished product.
-        </p>
-      </section>
-      <div class="evidence-links"></div>
+      <section
+        class="evidence-slot"
+        data-evidence="screenshot"
+        hidden
+      ></section>
+      <section
+        class="evidence-slot"
+        data-evidence="mobileScreenshot"
+        hidden
+      ></section>
+      <div id="project-evidence" class="project-evidence" hidden></div>
+      <div class="evidence-links" hidden></div>
       <nav class="case-navigation" aria-label="Project navigation">
         <a href="../index.html#work"
           ><svg
@@ -164,9 +172,23 @@
         <button data-close aria-label="Close Resume dialog">×</button>
       </div>
       <p>
-        The downloadable Resume hasn’t been added yet. In the meantime, explore
-        my experience or connect on LinkedIn.
+        Explore my experience and skills, or connect with me on LinkedIn to
+        request my résumé.
       </p>
+      <div class="resume-actions" hidden>
+        <a
+          class="button primary"
+          data-resume-view
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open PDF <span aria-hidden="true">↗</span></a
+        ><a
+          class="button"
+          data-resume-download
+          download="Pranjal-Patel-Resume.pdf"
+          >Download PDF</a
+        >
+      </div>
       <a class="button primary" href="../index.html#experience" data-close
         >View experience
         <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
