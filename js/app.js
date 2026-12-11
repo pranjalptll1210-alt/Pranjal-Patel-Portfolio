@@ -351,7 +351,7 @@ if (projectId) {
   }
   for (const [key, label] of [
     ["github", "GitHub repository ↗"],
-    ["live", "Live demonstration ↗"],
+    ["live", data.liveLabel || "Live demonstration ↗"],
     ["video", "Project video ↗"],
   ]) {
     const url = safeURL(data[key]);

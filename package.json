@@ -10,7 +10,8 @@
     "test:a11y": "node tests/accessibility.mjs",
     "test:mobile": "node tests/mobile.mjs",
     "test:refinements": "node tests/refinements.mjs",
-    "test:evidence": "node tests/evidence.mjs"
+    "test:evidence": "node tests/evidence.mjs",
+    "test:project-evidence": "node tests/project-evidence.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

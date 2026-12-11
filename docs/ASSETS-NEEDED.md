@@ -1,6 +1,6 @@
 # Files needed to complete the portfolio evidence
 
-The connected GitHub account currently exposes only `pranjalptll1210-alt/Pranjal-Patel-Portfolio`. No separate project repositories, original project screenshots, résumé PDF, spreadsheets or demos are available in this workspace. Existing project facts are retained; unavailable evidence and unverified details are hidden on public pages.
+The supplied portfolio evidence ZIP is integrated for BakeTrack and NJIT Campus Needs under `assets/projects/`. See `PROJECT-EVIDENCE.md` for provenance and scope. Other original project evidence and the résumé remain unavailable. UniWell is unlisted pending original documentation.
 
 ## Public résumé
 
@@ -8,7 +8,7 @@ Upload your approved public PDF as **`assets/documents/pranjal-patel-resume.pdf`
 
 ## Project evidence
 
-These are requested destination names, not claims that these files exist. Supply the originals or equivalent filenames plus the actual repository/live URLs. Screenshots must show your working project; redact credentials and personal/customer data. For every collaborative project, provide your specific role and distinguish your contributions from the team's work.
+The table below lists additional evidence that could be supplied; BakeTrack and Campus Needs already have the verified materials described in `PROJECT-EVIDENCE.md`. These are optional destination names, not claims that these additional files exist. Supply the originals or equivalent filenames plus the actual repository/live URLs. Screenshots must show your working project; redact credentials and personal/customer data. For every collaborative project, provide your specific role and distinguish your contributions from the team's work.
 
 | Project / folder under `assets/evidence/` | Exact requested files                                                                                                                                                                            | URLs and written details                                                                                                                                                               |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

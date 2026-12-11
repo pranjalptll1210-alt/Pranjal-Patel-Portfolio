@@ -805,7 +805,7 @@ dialog {
 .additional-projects {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 .portfolio-home .additional-projects .project {
@@ -1320,3 +1320,25 @@ body:has(dialog[open]) .back-to-top {
   font: 600 clamp(16px, 2.3vw, 24px)/1.25 monospace;
   letter-spacing: -0.5px;
 }
+
+/* Owner-supplied course evidence extends the existing case-study language. */
+.evidence-course { border-top: 1px solid var(--line); padding-top: 32px; }
+.evidence-course > p { max-width: 78ch; }
+.evidence-attribution { color: var(--muted); font-size: 15px; }
+.evidence-course > section { margin-top: 28px; }
+.evidence-course > section > h2 { font-size: 22px; }
+.evidence-expand { display: block; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); color: var(--ink); text-align: left; cursor: zoom-in; }
+.evidence-expand img { display: block; height: 240px; object-fit: contain; border-radius: 8px; }
+.evidence-expand span { display: block; margin-top: 12px; font-size: 14px; }
+.evidence-viewer { width: min(1120px, 94vw); max-width: 94vw; max-height: 92dvh; padding: 24px; overflow: auto; }
+.evidence-viewer .dialog-heading { position: sticky; top: -24px; background: var(--paper); padding: 12px 0; z-index: 1; gap: 20px; }
+.evidence-viewer .dialog-heading h2 { font-size: clamp(18px, 3vw, 26px); }
+.evidence-viewer .dialog-heading button { flex-shrink: 0; width: auto; font-size: 16px; }
+.evidence-viewer > img { display: block; max-width: 100%; height: auto; margin: 20px auto 0; }
+.evidence-viewer iframe { display: block; width: 100%; height: 65dvh; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.evidence-viewer .artifact-downloads { margin: 16px 0; }
+@media (max-width: 600px) { .evidence-viewer { padding: 16px; } .evidence-viewer .dialog-heading { top: -16px; } .artifact-downloads .button { font-size: 14px; } }
+.evidence-course > h2 { font-size: clamp(30px, 4vw, 52px); letter-spacing: -1.5px; }
+.evidence-course > section > h2 { letter-spacing: -0.5px; }
+.evidence-course .evidence-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) { .evidence-course .evidence-gallery { grid-template-columns: 1fr; } }

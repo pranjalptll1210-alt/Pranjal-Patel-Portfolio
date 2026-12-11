@@ -15,7 +15,7 @@ Tested December 10, 2026 on `feat/editorial-portfolio`, refining the approved de
 All passed:
 
 - `npm test`: five physics tests for frame-rate consistency, jump/landing, collision, pause, obstacle spacing, speed limits, rapid-input double-jump prevention and buffered landing input.
-- `npm run test:browser`: navigation, all six cards and images, project filters, four persistent themes, terminal commands/history, safe text, game controls and records, privacy controls, case-study routes, local links/anchors, responsive navigation and reduced motion.
+- `npm run test:browser`: navigation, five public cards and images, project filters, four persistent themes, terminal commands/history, safe text, game controls and records, privacy controls, case-study routes, local links/anchors, responsive navigation and reduced motion.
 - `npm run test:mobile`: touch start/jump/pause, expanded-game accessibility, visibility pause and denied-storage fallback.
 - `npm run test:a11y`: axe WCAG A/AA checks across four themes, desktop/mobile, dialogs and every project/utility page. Zero violations and zero browser console errors.
 - `npm run test:refinements`: first-viewport layout, exact default color/reset, sticky header, scroll-triggered Back to Top, reduced-motion scrolling, clickable command examples/Run, real Chromium audio, focused Up Arrow handling, gait continuity, responsive overflow, visible skill summaries and hidden missing evidence.
@@ -30,8 +30,12 @@ No physical loudspeaker/headphone listening test or iPhone hardware test was pos
 
 ## Evidence and access limits
 
-The GitHub connection lists only the portfolio repository. The other project source repositories, original screenshots, research records, workbook, SQL/Python files, video and résumé are unavailable. Public pages show existing project facts and hide missing evidence. `ASSETS-NEEDED.md` lists exact requested files, destinations, URLs and configuration for all six projects.
+The GitHub connection lists only the portfolio repository. BakeTrack and Campus Needs now include the supplied actual images and selected presentation slides. Other project source repositories, original screenshots, research records, workbook, SQL/Python files, video and résumé are unavailable. Public pages show existing project facts and hide missing evidence. `ASSETS-NEEDED.md` lists exact requested files, destinations, URLs and configuration for all six projects.
 
 The existing GitHub profile/repository are verified through the connected provider. LinkedIn's supplied URL is preserved, but its live availability could not be checked because this environment blocks that domain (CONNECT 403). No contact details were invented.
 
 No backend was deployed and no shared leaderboard was enabled; the existing optional Supabase schema/integration documentation is retained. No merge to main or GitHub Pages configuration change was performed. Physical devices, Firefox and manual screen-reader navigation remain outside this verification.
+
+## Supplied evidence integration
+
+`npm run test:project-evidence` passes for ten actual images, three PDFs, image/PDF dialogs, accessible names, Escape and close controls, restored keyboard focus, new-tab/download fallbacks, axe scans and 390/1440px layouts. Visual comparison against the approved hero and existing design confirmed typography, star, palette, covers and navigation were preserved. The new sections use the same rounded cards and buttons. Browser, mobile, physics, refinement, synthetic-evidence and accessibility suites pass. The browser suite had intermittent timing failures during terminal navigation and game startup on earlier runs; an isolated rerun passed without application changes.

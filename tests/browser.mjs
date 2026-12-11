@@ -25,7 +25,7 @@ await page.screenshot({
   fullPage: true,
 });
 assert.equal(await page.locator("h1").innerText(), "PRANJAL\nPatel.");
-assert.equal(await page.locator(".project").count(), 6);
+assert.equal(await page.locator(".project").count(), 5);
 assert.equal(
   await page
     .locator(".photo-visual img")

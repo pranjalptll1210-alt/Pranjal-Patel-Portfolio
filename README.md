@@ -15,7 +15,7 @@ Or run `python3 -m http.server 3000` from this directory. Use a web server, not 
 
 ## Initial release
 
-- Professional homepage, role filters and six individual project pages.
+- Professional homepage, role filters and five public projects (UniWell is deferred until original documentation is supplied).
 - Four persistent themes; accessible native dialogs; keyboard command terminal.
 - Lazy-loaded, original Canvas runner with frame-rate-independent physics, fair randomized obstacles, pause/restart, optional sound/fullscreen, local best and voluntary local nickname records.
 - Optional aggregate usage counts are off by default and stay on the device.
