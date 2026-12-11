@@ -1,0 +1,21 @@
+{
+  "name": "pranjal-patel-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0",
+    "test": "node --test tests/physics.test.js",
+    "test:browser": "node tests/browser.mjs",
+    "test:a11y": "node tests/accessibility.mjs",
+    "test:mobile": "node tests/mobile.mjs",
+    "test:refinements": "node tests/refinements.mjs",
+    "test:evidence": "node tests/evidence.mjs",
+    "test:project-evidence": "node tests/project-evidence.mjs",
+    "test:source-cases": "node tests/source-case-studies.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.58.0"
+  }
+}
