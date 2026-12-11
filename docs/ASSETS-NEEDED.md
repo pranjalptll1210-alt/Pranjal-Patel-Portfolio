@@ -1,6 +1,6 @@
 # Files needed to complete the portfolio evidence
 
-The supplied portfolio evidence ZIP is integrated for BakeTrack and NJIT Campus Needs under `assets/projects/`. See `PROJECT-EVIDENCE.md` for provenance and scope. Other original project evidence and the résumé remain unavailable. UniWell is unlisted pending original documentation.
+BakeTrack and NJIT Campus Needs use the owner-supplied evidence ZIP. IT Asset Analytics Tracker, OFFHOUR and Thrill Pass now use inspected GitHub source, original artifacts and actual local browser captures. See `PROJECT-EVIDENCE.md` and `SOURCE-REVIEW.md` for provenance and verification limits. The public résumé and UniWell original documentation remain unavailable.
 
 ## Public résumé
 
@@ -8,7 +8,7 @@ Upload your approved public PDF as **`assets/documents/pranjal-patel-resume.pdf`
 
 ## Project evidence
 
-The table below lists additional evidence that could be supplied; BakeTrack and Campus Needs already have the verified materials described in `PROJECT-EVIDENCE.md`. These are optional destination names, not claims that these additional files exist. Supply the originals or equivalent filenames plus the actual repository/live URLs. Screenshots must show your working project; redact credentials and personal/customer data. For every collaborative project, provide your specific role and distinguish your contributions from the team's work.
+The table below lists optional additional materials. All five public projects already have evidence documented in `PROJECT-EVIDENCE.md` and `SOURCE-REVIEW.md`; some historical requested filenames differ from the originals now integrated. These are optional destination names, not claims that these additional files exist. Supply the originals or equivalent filenames plus the actual repository/live URLs. Screenshots must show your working project; redact credentials and personal/customer data. For every collaborative project, provide your specific role and distinguish your contributions from the team's work.
 
 | Project / folder under `assets/evidence/` | Exact requested files                                                                                                                                                                            | URLs and written details                                                                                                                                                               |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

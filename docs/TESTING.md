@@ -30,7 +30,7 @@ No physical loudspeaker/headphone listening test or iPhone hardware test was pos
 
 ## Evidence and access limits
 
-The GitHub connection lists only the portfolio repository. BakeTrack and Campus Needs now include the supplied actual images and selected presentation slides. Other project source repositories, original screenshots, research records, workbook, SQL/Python files, video and résumé are unavailable. Public pages show existing project facts and hide missing evidence. `ASSETS-NEEDED.md` lists exact requested files, destinations, URLs and configuration for all six projects.
+The GitHub connection lists only the portfolio repository. BakeTrack and Campus Needs now include the supplied actual images and selected presentation slides. IT Asset Analytics Tracker, OFFHOUR and Thrill Pass now have inspected source repositories, actual screenshots and source documentation (see SOURCE-REVIEW.md). A public résumé and project demo recordings remain unavailable. Public pages show existing project facts and hide missing evidence. `ASSETS-NEEDED.md` lists exact requested files, destinations, URLs and configuration for all six projects.
 
 The existing GitHub profile/repository are verified through the connected provider. LinkedIn's supplied URL is preserved, but its live availability could not be checked because this environment blocks that domain (CONNECT 403). No contact details were invented.
 
@@ -39,3 +39,7 @@ No backend was deployed and no shared leaderboard was enabled; the existing opti
 ## Supplied evidence integration
 
 `npm run test:project-evidence` passes for ten actual images, three PDFs, image/PDF dialogs, accessible names, Escape and close controls, restored keyboard focus, new-tab/download fallbacks, axe scans and 390/1440px layouts. Visual comparison against the approved hero and existing design confirmed typography, star, palette, covers and navigation were preserved. The new sections use the same rounded cards and buttons. Browser, mobile, physics, refinement, synthetic-evidence and accessibility suites pass. The browser suite had intermittent timing failures during terminal navigation and game startup on earlier runs; an isolated rerun passed without application changes.
+
+## Original repository case studies
+
+Fresh local source checks reproduced OFFHOUR A/B validation and $56 demo-order persistence, and Thrill Pass category/location flows and saved-request retrieval. Workbook recalculation confirmed 500 unique IDs, $697,790 simulated cost and 124 critical-status records. `npm run test:source-cases` checks integrated images, repository links, keyboard focus, responsive widths and all four themes with axe. SQL code panes have keyboard focus for scrolling. Source screenshots are local captures, not hosted-site verification; GitHub Pages access is blocked by the environment. Source repositories were left unchanged.

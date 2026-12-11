@@ -26,3 +26,7 @@ Approved illustrative covers remain separate from actual evidence. Images enlarg
 UniWell is removed from the public collection and next-project navigation; its existing direct page is retained with `noindex` until original documentation is available.
 
 `npm run test:project-evidence` checks all ten loaded images, three PDF links, focus restoration, dialog accessibility and narrow-screen overflow. The supplied images and all excerpt pages were visually reviewed before publication. Desktop/mobile page captures are generated under ignored `test-results/`.
+
+## Additional repository evidence
+
+IT Asset Analytics Tracker, OFFHOUR and Thrill Pass now include verified repository materials and actual browser captures. See [SOURCE-REVIEW.md](SOURCE-REVIEW.md) for source commits, contribution attribution, implementation boundaries and fresh checks.

@@ -40,6 +40,7 @@ export async function renderEvidence(data, safeURL, root = document.getElementBy
         return null;
       }
       const figure = make("figure");
+      if (["desktop", "mobile"].includes(item.device)) figure.className = `device-capture device-${item.device}`;
       const button = make("button");
       button.type = "button";
       button.className = "evidence-expand";
@@ -53,9 +54,11 @@ export async function renderEvidence(data, safeURL, root = document.getElementBy
   if (figures.some(Boolean)) {
     const gallery = make("div");
     gallery.className = "evidence-gallery";
+    if ((data.gallery || []).some(item => item.device)) gallery.classList.add("device-gallery");
     gallery.append(...figures.filter(Boolean));
     section("Project evidence").append(gallery);
   }
+  let documents;
   for (const item of data.artifacts || []) {
     const url = safeURL(item.src);
     if (!url || !item.label) continue;
@@ -82,6 +85,9 @@ export async function renderEvidence(data, safeURL, root = document.getElementBy
         if (text.length > 100000) continue;
         const pre = make("pre"),
           code = make("code", text);
+        pre.tabIndex = 0;
+        pre.setAttribute("role", "region");
+        pre.setAttribute("aria-label", item.label);
         pre.append(code);
         section(item.label).append(pre);
       } catch {}
@@ -121,7 +127,8 @@ export async function renderEvidence(data, safeURL, root = document.getElementBy
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       if (new URL(url).origin === location.origin) a.download = "";
-      section("Project documents").append(a);
+      documents ??= section("Project documents");
+      documents.append(a);
     }
   }
 }
