@@ -1352,3 +1352,14 @@ body:has(dialog[open]) .back-to-top {
 .device-mobile .evidence-expand { border-radius: 30px; }
 .project-evidence section > .button { margin: 0 10px 10px 0; }
 @media (max-width: 600px) { .evidence-course .device-gallery { grid-template-columns: 1fr; } .device-mobile { width: 78%; } }
+
+.storefront-access { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; padding: clamp(22px, 4vw, 40px); margin: 40px 0; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); }
+.storefront-access h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -1px; line-height: 1.1; margin: 12px 0 20px; }
+.storefront-access p { max-width: 65ch; }
+.storefront-access-controls { align-self: center; min-width: 0; }
+.storefront-access-controls label { display: block; font-size: 14px; margin-bottom: 10px; }
+.storefront-password-row { display: flex; gap: 12px; }
+.storefront-password-row input { min-width: 0; width: 100%; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); background: var(--paper); font: 600 24px monospace; letter-spacing: 5px; }
+.storefront-copy-status { min-height: 2.8em; margin: 10px 0; font-size: 14px; color: var(--muted); }
+.storefront-access-controls > .button { text-align: center; }
+@media (max-width: 720px) { .storefront-access { grid-template-columns: 1fr; gap: 20px; } }

@@ -124,6 +124,22 @@
         data-evidence="mobileScreenshot"
         hidden
       ></section>
+      <section class="storefront-access" aria-labelledby="storefront-heading">
+        <div>
+          <p class="eyebrow">ACADEMIC DEMONSTRATION</p>
+          <h2 id="storefront-heading">Explore the live storefront</h2>
+          <p>Explore the team’s Shopify storefront using the demo access below. The storefront is password-protected and was created for an academic project, not as a commercial store. Checkout and payments are demonstrations.</p>
+        </div>
+        <div class="storefront-access-controls">
+          <label for="storefront-password">Demo access password</label>
+          <div class="storefront-password-row">
+            <input id="storefront-password" value="1234" readonly spellcheck="false" autocomplete="off" />
+            <button class="button" id="copy-storefront-password" type="button" aria-label="Copy demo access password" hidden>Copy</button>
+          </div>
+          <p class="storefront-copy-status" id="storefront-copy-status" role="status" aria-live="polite"></p>
+          <a class="button primary" href="https://njit-campus-need.myshopify.com" target="_blank" rel="noopener noreferrer">Visit Shopify Storefront <span class="sr-only">(opens in a new tab)</span></a>
+        </div>
+      </section>
       <div id="project-evidence" class="project-evidence" hidden></div>
       <div class="evidence-links" hidden></div>
       <nav class="case-navigation" aria-label="Project navigation">
@@ -193,5 +209,6 @@
       ></a>
     </dialog>
     <script type="module" src="../js/app.js"></script>
+    <script type="module" src="../js/storefront-access.js"></script>
   </body>
 </html>

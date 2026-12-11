@@ -199,8 +199,7 @@ export const evidence = {
   ]
 },
   "njit-campus-needs": {
-  "live": "https://njit-campus-need.myshopify.com",
-  "liveLabel": "Shopify storefront · restricted access",
+  "live": "", // Access instructions and owner-supplied demo password are on the case-study page.
   "groups": [
     {
       "title": "Storefront & technology",
@@ -223,7 +222,7 @@ export const evidence = {
           "kind": "pdf",
           "src": "assets/projects/njit-campus-needs/capstone-excerpts.pdf",
           "label": "View capstone presentation excerpt",
-          "summary": "Selected presentation slides introduce the team and campus marketplace concept, competitor analysis, proposed advantages, Shopify technology, security considerations, website components, legal context and references. The test payment gateway simulates transactions without charging real money. Proposed benefits are project intentions, not measured outcomes. Public storefront availability is unverified and access may be restricted.",
+          "summary": "Selected presentation slides introduce the team and campus marketplace concept, competitor analysis, proposed advantages, Shopify technology, security considerations, website components, legal context and references. The test payment gateway simulates transactions without charging real money. Proposed benefits are project intentions, not measured outcomes. The academic storefront is password-protected; demo access instructions are provided on this case-study page.",
           "slides": "1, 4, 5, 7, 8, 10, 12, 14, 20, 26"
         }
       ]

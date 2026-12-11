@@ -15,9 +15,9 @@ Mockups and illustrative values are concepts, separate from academic database im
 
 Collaborative IT310 academic project, 2026; not officially affiliated with NJIT. Team: Manahil Syed, Jeremiah Silvestre, Mark Lopez Ortiz, Pranjal Patel, Rhon Luigi Reyes. The source attributes 20% to each, without assigning specific tasks.
 
-Actual storefront screenshot: source slide 14. Technology diagram: source slide 10. Capstone PDF: selected source slides 1, 4, 5, 7, 8, 10, 12, 14, 20, 26 (10 pages). The supplied excerpt excludes the password-bearing slide 22 and inconsistent revenue projections. No password is configured or displayed.
+Actual storefront screenshot: source slide 14. Technology diagram: source slide 10. Capstone PDF: selected source slides 1, 4, 5, 7, 8, 10, 12, 14, 20, 26 (10 pages). The supplied excerpt excludes the password-bearing slide 22 and inconsistent revenue projections. The owner subsequently authorized publication of the demo access password in a dedicated storefront-access section; the original PDF remains unchanged.
 
-The README-documented URL is `https://njit-campus-need.myshopify.com`. Its public availability is unverified; the link is explicitly labeled restricted access. Payments were simulated; no real sales or measured results are claimed.
+The README-documented URL is `https://njit-campus-need.myshopify.com`. The case study explains password protection, displays the owner-supplied demo password with a Copy button, and links to the academic demonstration. Hosted availability has not been independently reverified. Payments were simulated; no real sales or measured results are claimed.
 
 ## Display and verification
 
